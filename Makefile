@@ -25,11 +25,9 @@ C_INCLUDES := \
 
 COMMONFLAGS := $(MCUFLAGS) -ffunction-sections -fdata-sections -fno-exceptions -Wall -Wextra -Os -g3 \
            -ffast-math \
-           -Wno-aggressive-loop-optimizations \
-           -Wno-unused-function -Wno-unused-but-set-variable \
            $(C_DEFS) $(C_INCLUDES)
 CXXFLAGS := $(COMMONFLAGS) -fno-rtti
-CFLAGS := $(COMMONFLAGS) -Wno-enum-int-mismatch
+CFLAGS := $(COMMONFLAGS)
 ASFLAGS := $(MCUFLAGS) -x assembler-with-cpp -g3 $(C_DEFS) $(C_INCLUDES)
 LDFLAGS := $(MCUFLAGS) -Tlinker.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/$(TARGET).map --specs=nano.specs -Wl,--no-warn-rwx-segments
 LIBS    := -lc -lstdc++

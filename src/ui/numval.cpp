@@ -35,18 +35,6 @@ static uint32_t bufToValue(const NumVal_t *nv) {
 }
 
 // Вычисляет X с учётом выравнивания для строки длиной len символов
-static uint16_t renderX(const NumVal_t *nv, uint8_t len) {
-  switch (nv->pos) {
-  case POS_C:
-    return nv->x - (len * nv->charW) / 2;
-  case POS_R:
-    return nv->x - len * nv->charW;
-  case POS_L:
-  default:
-    return nv->x;
-  }
-}
-
 // ──────────────────────────────────────────────
 // Управление режимом редактирования
 
