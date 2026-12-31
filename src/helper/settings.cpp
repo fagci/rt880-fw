@@ -81,7 +81,7 @@ void Settings_LoadDefaults(void) {
 }
 
 int32_t Settings_Get(Setting s) {
-  if (s < 0 || s >= SET_COUNT)
+  if (s >= SET_COUNT)
     return 0;
   if (s == SET_CURRENTSCANLIST)
     return CH_GetScanlistMask();
@@ -252,7 +252,7 @@ static void settingsApply(Setting s) {
 }
 
 void Settings_Set(Setting s, int32_t v) {
-  if (s < 0 || s >= SET_COUNT)
+  if (s >= SET_COUNT)
     return;
   /* Сканлист живёт в маске каналов, а не в gSettings: max/clamp здесь
    * неприменим, write — через CH_SetScanlistMask. */
@@ -350,7 +350,7 @@ void Settings_IncDec(Setting s, bool inc) {
 }
 
 const char *Settings_ValueString(Setting s) {
-  if (s < 0 || s >= SET_COUNT || Settings_IsNa(s))
+  if (s >= SET_COUNT || Settings_IsNa(s))
     return "N/A";
   int32_t v = Settings_Get(s);
   switch (s) {

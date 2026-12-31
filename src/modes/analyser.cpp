@@ -717,9 +717,13 @@ public:
         delay_us(dwell);
       Measurement m = {
           .f = anaCtx.scanF,
+          .cd = 0,
+          .ct = 0,
           .rssi = covered ? BK4819_GetRSSI() : (uint16_t)0, /* 0 = нет данных */
           .noise = 0,
           .open = false,
+          .blacklist = false,
+          .goodKnown = false,
       };
       SP_AddPoint(&m);
       anaCtx.stepCount++;

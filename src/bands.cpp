@@ -29,9 +29,9 @@ const BcBand BC_BANDS[] = {BC_SW_BANDS(BC_ROW)};
 #undef BC_ROW
 const uint8_t BC_BAND_COUNT = sizeof(BC_BANDS) / sizeof(BC_BANDS[0]);
 
-#define BC(a, b, m, st, nm) {a, b, m, st, nm, CAT_BC, true}
-#define HAM(a, b, m, st, nm) {a, b, m, st, nm, CAT_HAM, true}
-#define SVC(a, b, m, st, nm) {a, b, m, st, nm, CAT_SVC, true}
+#define BC(a, b, m, st, nm) {a, b, m, st, nm, CAT_BC, true, 0, 0, 0}
+#define HAM(a, b, m, st, nm) {a, b, m, st, nm, CAT_HAM, true, 0, 0, 0}
+#define SVC(a, b, m, st, nm) {a, b, m, st, nm, CAT_SVC, true, 0, 0, 0}
 #define BC_PLAN_ROW(nm, a, b) BC(a, b, MOD_AM, STEP_5_0kHz, nm " BC"),
 
 /* Заводской план: шаблон для первой правки и запасной вариант, если
@@ -62,8 +62,8 @@ static const BandPlan PLAN[] = {
     SVC(430000, 440000, MOD_FM, STEP_25_0kHz, "70cm"),
     SVC(446000, 446200, MOD_FM, STEP_25_0kHz, "PMR446"),
     /* общие: без зацикливания и без группы */
-    {100, 30000, MOD_AM, STEP_5_0kHz, "HF", CAT_NONE, false},
-    {30000, 1340000, MOD_FM, STEP_25_0kHz, "V/UHF", CAT_NONE, false},
+    {100, 30000, MOD_AM, STEP_5_0kHz, "HF", CAT_NONE, false, 0, 0, 0},
+    {30000, 1340000, MOD_FM, STEP_25_0kHz, "V/UHF", CAT_NONE, false, 0, 0, 0},
 };
 #define PLAN_N (sizeof(PLAN) / sizeof(PLAN[0]))
 static_assert(PLAN_N <= BAND_MAX, "PLAN must fit BAND_MAX");

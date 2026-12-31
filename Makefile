@@ -23,13 +23,15 @@ C_INCLUDES := \
   -Isrc/external/drivers/inc \
   -Isrc/external/printf
 
-CXXFLAGS := $(MCUFLAGS) -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -Wall -Wextra -Os -g3 \
+COMMONFLAGS := $(MCUFLAGS) -ffunction-sections -fdata-sections -fno-exceptions -Wall -Wextra -Os -g3 \
            -ffast-math \
-           -Wno-enum-int-mismatch -Wno-aggressive-loop-optimizations \
+           -Wno-aggressive-loop-optimizations \
            -Wno-unused-function -Wno-unused-but-set-variable \
            $(C_DEFS) $(C_INCLUDES)
+CXXFLAGS := $(COMMONFLAGS) -fno-rtti
+CFLAGS := $(COMMONFLAGS) -Wno-enum-int-mismatch
 ASFLAGS := $(MCUFLAGS) -x assembler-with-cpp -g3 $(C_DEFS) $(C_INCLUDES)
-LDFLAGS := $(MCUFLAGS) -Tlinker.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/$(TARGET).map --specs=nano.specs
+LDFLAGS := $(MCUFLAGS) -Tlinker.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/$(TARGET).map --specs=nano.specs -Wl,--no-warn-rwx-segments
 LIBS    := -lc -lstdc++
 
 SRCS_CXX := $(shell find src -name '*.cpp' ! -path '*/external/*' | sort)
@@ -89,7 +91,7 @@ $(BUILD)/%.o: %.cpp
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
-	$(CC) -c -MMD -MP $(CXXFLAGS) $< -o $@
+	$(CC) -c -MMD -MP $(CFLAGS) $< -o $@
 
 # Оба правила нужны: GNU make не делает case-insensitive match
 $(BUILD)/%.o: %.S
@@ -99,6 +101,9 @@ $(BUILD)/%.o: %.S
 $(BUILD)/%.o: %.s
 	@mkdir -p $(dir $@)
 	$(CC) -c $(ASFLAGS) $< -o $@
+
+# Vendored LVGL: silence its unused parameters without editing the source.
+$(BUILD)/src/external/lvgl/src/misc/lv_tlsf.o: CFLAGS += -Wno-unused-parameter
 
 # зависимости от заголовков (lv_conf.h и др.): правка заголовка пересобирает зависимые
 -include $(OBJS:.o=.d)

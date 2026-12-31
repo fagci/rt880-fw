@@ -304,7 +304,7 @@ static void openMain(void) {
 }
 
 static void pushPage(uint8_t page) {
-  if (s_depth + 1 >= sizeof(s_stack) / sizeof(s_stack[0]))
+  if ((size_t)(s_depth + 1) >= sizeof(s_stack) / sizeof(s_stack[0]))
     return;
   s_stack[++s_depth] = page;
   openPage(page);

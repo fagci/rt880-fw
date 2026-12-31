@@ -55,6 +55,12 @@ typedef struct {
 static BK4819_Chip g_chips[2] = {
     [0] =
         {
+            .scn_port = nullptr,
+            .scn_pin = 0,
+            .sda_port = nullptr,
+            .sda_pin = 0,
+            .sck_port = nullptr,
+            .sck_pin = 0,
             .gpioOutState = 0x0,
             .selectedFilter = 255,
             .freqCacheLow = 0,
@@ -65,6 +71,12 @@ static BK4819_Chip g_chips[2] = {
         },
     [1] =
         {
+            .scn_port = nullptr,
+            .scn_pin = 0,
+            .sda_port = nullptr,
+            .sda_pin = 0,
+            .sck_port = nullptr,
+            .sck_pin = 0,
             .gpioOutState = 0x0,
             .selectedFilter = 255,
             .freqCacheLow = 0,
@@ -828,7 +840,7 @@ void BK4819_SetupPowerAmplifier(uint8_t power, uint32_t freq) {
         BK4819_REG_30,
         BK4819_REG_30_ENABLE_RX_LINK | BK4819_REG_30_ENABLE_AF_DAC |
             BK4819_REG_30_ENABLE_DISC_MODE |
-            (0xF << 15) | /* VCO cal + unknown */
+            (1 << 15) | /* VCO cal; the register is 16 bits wide */
             BK4819_REG_30_ENABLE_PLL_VCO | BK4819_REG_30_ENABLE_RX_DSP);
   }
 }

@@ -502,9 +502,9 @@ static void addBand(void) {
   const BandPlan *cur = Band_Find(f);
   r.mod = cur ? cur->mod : ctx.saved.mod;
   r.step = cur ? cur->step : ctx.saved.step;
-  r.cat = cur ? cur->cat : (r.mod == MOD_LSB || r.mod == MOD_USB ? CAT_HAM
-                            : (r.mod == MOD_AM || r.mod == MOD_WFM ? CAT_BC
-                                                                   : CAT_SVC));
+  r.cat = cur ? cur->cat : (r.mod == MOD_LSB || r.mod == MOD_USB ? (uint8_t)CAT_HAM
+                            : (r.mod == MOD_AM || r.mod == MOD_WFM ? (uint8_t)CAT_BC
+                                                                   : (uint8_t)CAT_SVC));
   r.color = Band_Count() ? (uint8_t)((Band_Rec(Band_Count() - 1)->color + 1) & 7)
                          : 2;
   r.squelch = BAND_SQL_NONE;
@@ -578,7 +578,7 @@ static void changeField(int8_t dir) {
     else
       v = b->cat;
     v = (v + CAT_COUNT + 1 + dir) % (CAT_COUNT + 1);
-    b->cat = v >= CAT_COUNT ? CAT_NONE : (uint8_t)v;
+    b->cat = v >= CAT_COUNT ? (uint8_t)CAT_NONE : (uint8_t)v;
     break;
   }
   default:

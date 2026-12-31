@@ -253,7 +253,7 @@ static void nameDisplay(char *b, uint8_t cap) {
 }
 
 static const char *radioName(uint8_t r) {
-  return RADIO_NAMES[r > RADIO_SI4732 ? RADIO_SI4732 : r];
+  return RADIO_NAMES[r > RADIO_SI4732 ? (uint8_t)RADIO_SI4732 : r];
 }
 
 /* Подсветка выбранной строки: в светлой теме фиксированный голубой,

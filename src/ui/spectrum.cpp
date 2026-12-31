@@ -681,8 +681,6 @@ void WF_Reset(void) {
  * заливки, чтобы пустой водопад не давал резкую чёрную область рядом с
  * синим шумом. */
 void WF_Clear(uint8_t wy) {
-  if (wy >= ST7789_HEIGHT)
-    return;
   st7789_fill_rect_dma(0, wy, ST7789_WIDTH, ST7789_HEIGHT - wy,
                        gradientColor(0));
 }

@@ -143,7 +143,7 @@ void Keymap_LoadDefaults(void) {
 }
 
 const char *Keymap_ActionName(KeyAction a) {
-  if (a < 0 || a >= KA_COUNT)
+  if (a >= KA_COUNT)
     return "?";
   return ACTION_NAMES[a];
 }

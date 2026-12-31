@@ -17,7 +17,7 @@ CFLAGS  := $(MCUFLAGS) -ffunction-sections -fdata-sections -Os -g3 -Wall -Wextra
            $(DEFS) $(INCLUDES)
 ASFLAGS := $(MCUFLAGS) -x assembler-with-cpp -g3 $(DEFS) $(INCLUDES)
 LDFLAGS := $(MCUFLAGS) -Tboot2.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/boot2.map \
-           --specs=nano.specs
+           --specs=nano.specs -Wl,--no-warn-rwx-segments
 
 SRCS_C := boot2.c \
           $(ROOT)/src/external/cmsis/cm4/device_support/system_at32f423.c \
