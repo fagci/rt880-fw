@@ -133,9 +133,6 @@ static void setHidden(lv_obj_t *o, bool hidden) {
     lv_obj_clear_flag(o, LV_OBJ_FLAG_HIDDEN);
 }
 
-/* Цвет с учётом глобальной темы */
-static Color fgAd(Color c) { return TC(c); }
-
 /* Ручная настройка выводит VFO из канального режима; закреплённый канал
  * остаётся, чтобы в него можно было вернуться тем же длинным нажатием. */
 static void leaveChannelMode(uint8_t idx) {

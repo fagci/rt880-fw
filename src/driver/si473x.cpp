@@ -433,7 +433,7 @@ static void setAvcAmMaxGain(uint8_t gain) {
 /* ─── Bandwidth ────────────────────────────────────────────────── */
 /* FIX #3: использовать правильное свойство для AM/FM раздельно     */
 void SI47XX_SetBandwidth(SI47XX_FilterBW AMCHFLT, bool AMPLFLT) {
-  SI47XX_BW_Config cfg = {0};
+  SI47XX_BW_Config cfg = {};
   cfg.param.AMCHFLT = AMCHFLT;
   cfg.param.AMPLFLT = AMPLFLT;
   sendProperty(PROP_AM_CHANNEL_FILTER, (cfg.raw[1] << 8) | cfg.raw[0]);

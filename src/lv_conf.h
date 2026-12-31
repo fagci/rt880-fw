@@ -109,7 +109,7 @@
 #define LV_USE_SYSMON 0
 #define LV_USE_EXTRA 0
 
-/* extra/* включается из core/lv_obj.c напрямую — глушим все опции extra,
+/* extra/ включается из core/lv_obj.c напрямую — глушим все опции extra,
    иначе их заголовки #error'ятся на выключенных зависимостях */
 #define LV_USE_ANIMIMG 0
 #define LV_USE_IMGFONT 0
